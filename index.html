@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Copa 2026 — Jogo da Memória</title>
+
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+	<!-- ===== TELA INICIAL ===== -->
+	<section id="screen-start" class="screen">
+		<div class="start-content">
+			<div class="album-stamp">Edição 2026</div>
+			<img class="logo" src="./images/logo-copa.webp" alt="Logo Copa do Mundo 2026">
+			<p class="subtitle">Jogo da Memória — Copa do Mundo 2026</p>
+			<button id="btn-start" class="btn btn-start">Jogar</button>
+
+			<div class="speedrun-toggle">
+				<span class="switch-text">Modo Speedrun</span>
+				<label class="switch">
+					<input type="checkbox" id="toggle-speedrun">
+					<span class="slider"></span>
+				</label>
+			</div>
+
+			<p class="instructions">Encontre todos os pares de jogadores virando as cartas <br> antes que o tempo acabe.</p>
+		</div>
+	</section>
+
+	<!-- ===== TABULEIRO ===== -->
+	<section id="screen-game" class="screen hidden">
+		<aside class="game-sidebar">
+			<div class="sidebar-info">
+				<span class="info-label">Nível</span>
+				<strong id="level-name" class="info-value">Fácil</strong>
+			</div>
+			<div class="sidebar-info">
+				<span class="info-label">Tempo</span>
+				<strong id="timer" class="info-value">00:00</strong>
+			</div>
+			<div class="sidebar-info">
+				<span class="info-label">Pares</span>
+				<strong id="pairs-count" class="info-value">0/0</strong>
+			</div>
+			<div class="sidebar-info">
+				<span class="info-label">Tentativas</span>
+				<strong id="attempts" class="info-value">0</strong>
+			</div>
+			<button id="btn-restart" class="btn btn-sm">Reiniciar</button>
+			<button id="btn-mute" class="btn btn-sm btn-mute" aria-label="Alternar musica">♪</button>
+		</aside>
+		<div class="game-board">
+			<div id="grid" class="grid">
+				<!-- Cartas geradas pelo JavaScript -->
+			</div>
+		</div>
+
+		<div id="speedrun-countdown" class="hidden">
+			<div class="countdown-number">3</div>
+		</div>
+
+		<div id="gameover-overlay" class="hidden">
+			<div class="gameover-box">
+				<h2>Tempo Esgotado!</h2>
+				<div class="gameover-stats">
+					<p>Nível: <span id="go-level">--</span></p>
+					<p>Tempo: <span id="go-time">--</span></p>
+					<p>Tentativas: <span id="go-attempts">--</span></p>
+				</div>
+				<button id="btn-go-try" class="btn btn-start">Tentar Novamente</button>
+				<button id="btn-go-menu" class="btn btn-outline btn-outline-dark">Menu Principal</button>
+			</div>
+		</div>
+	</section>
+
+	<!-- ===== ALBUM COMPLETO (VITORIA FINAL) ===== -->
+	<section id="screen-album" class="screen hidden">
+		<div class="album-page">
+			<div class="album-grid" id="album-grid">
+				<!-- JS preenche os 12 slots -->
+			</div>
+			<div class="album-info">
+				<div class="album-info-header">
+					<img class="album-logo" src="./images/logo-copa.webp" alt="Logo Copa">
+					<h1>Coleção Completa!</h1>
+					<p>Seleção Brasileira — Copa do Mundo 2026</p>
+				</div>
+				<h2 class="album-result-title">Resultado</h2>
+				<div class="album-info-stats">
+					<span>Tempo total: <strong id="album-time">--</strong></span>
+					<span>Tentativas: <strong id="album-attempts">--</strong></span>
+				</div>
+				<div class="album-buttons">
+					<button id="btn-album-play-again" class="btn btn-start">Jogar Novamente</button>
+					<button id="btn-album-menu" class="btn btn-outline">Menu Principal</button>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ===== AUDIO ===== -->
+	<audio id="audio-flip" preload="auto" src="./audio/flip.mp3"></audio>
+	<audio id="audio-match" preload="auto" src="./audio/match.mp3"></audio>
+
+	<audio id="audio-win" preload="auto" src="./audio/win.mp3"></audio>
+	<audio id="audio-failed" preload="auto" src="./audio/failed.mp3"></audio>
+	<audio id="audio-speedrun" preload="auto" src="./audio/bg-speedrun.mp3" loop></audio>
+	<audio id="audio-bg" preload="auto" src="./audio/bg-music.mp3" loop></audio>
+
+	<script src="script.js" defer></script>
+</body>
+</html>
